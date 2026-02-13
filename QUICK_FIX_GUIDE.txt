@@ -1,0 +1,76 @@
+╔══════════════════════════════════════════════════════════════╗
+║     🔧 BESTSELLERS ENDPOINT - QUICK FIX GUIDE                ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ ✅ WHAT WAS FIXED                                            │
+└──────────────────────────────────────────────────────────────┘
+
+   Added missing endpoint: GET /api/books/bestsellers
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🚀 HOW TO APPLY THE FIX                                     │
+└──────────────────────────────────────────────────────────────┘
+
+   1. Stop your current server (Ctrl+C)
+   
+   2. Restart the server:
+      npm run dev
+   
+   3. Test the endpoint:
+      http://localhost:5000/api/books/bestsellers?limit=8
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📝 FILES MODIFIED                                            │
+└──────────────────────────────────────────────────────────────┘
+
+   ✅ controllers/bookController.js  (Added getBestSellers)
+   ✅ routes/bookRoutes.js           (Added /bestsellers route)
+   ✅ BOOKS_API_DOCS.md              (Updated docs)
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🧪 TEST THE FIX                                             │
+└──────────────────────────────────────────────────────────────┘
+
+   # Using curl:
+   curl http://localhost:5000/api/books/bestsellers?limit=8
+
+   # Using browser:
+   http://localhost:5000/api/books/bestsellers?limit=8
+
+   # Expected response:
+   {
+     "success": true,
+     "count": 8,
+     "data": [ ... books array ... ]
+   }
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ⚠️  IMPORTANT                                                │
+└──────────────────────────────────────────────────────────────┘
+
+   The /bestsellers route MUST come BEFORE /:id route!
+   
+   ✅ Correct order:
+      router.get('/', ...)
+      router.get('/bestsellers', ...)  ← Specific route first
+      router.get('/:id', ...)          ← Generic route after
+   
+   ❌ Wrong order would cause "bestsellers" to be treated as ID
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📖 MORE INFO                                                 │
+└──────────────────────────────────────────────────────────────┘
+
+   Full details: FIX_BESTSELLERS.md
+   API docs: BOOKS_API_DOCS.md
+
+
+╔══════════════════════════════════════════════════════════════╗
+║  Restart server và frontend sẽ hoạt động bình thường! 🎉   ║
+╚══════════════════════════════════════════════════════════════╝

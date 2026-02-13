@@ -1,0 +1,81 @@
+╔══════════════════════════════════════════════════════════════╗
+║           🌱 SEEDER.JS - QUICK REFERENCE                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ 🚀 USAGE                                                     │
+└──────────────────────────────────────────────────────────────┘
+
+   npm run seeder
+   
+   OR
+   
+   node seeder.js
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📦 DATA CREATED                                              │
+└──────────────────────────────────────────────────────────────┘
+
+   👥 USERS (2):
+   ├─ Admin: admin@gmail.com / 123456
+   └─ User:  user@gmail.com / 123456
+
+   📚 CATEGORIES (3):
+   ├─ Kinh tế
+   ├─ Văn học
+   └─ Thiếu nhi
+
+   📖 BOOKS (10):
+   ├─ Dạy Con Làm Giàu (89,000đ)
+   ├─ Nhà Giả Kim (79,000đ)
+   ├─ Sapiens (199,000đ)
+   ├─ Tuổi Trẻ Đáng Giá Bao Nhiêu (69,000đ)
+   ├─ Đắc Nhân Tâm (79,000đ)
+   ├─ Cây Cam Ngọt Của Tôi (99,000đ)
+   ├─ Những Tấm Lòng Cao Cả (89,000đ)
+   ├─ Tôi Thấy Hoa Vàng Trên Cỏ Xanh (109,000đ)
+   ├─ Doraemon (25,000đ)
+   ├─ Dế Mèn Phiêu Lưu Ký (49,000đ)
+   └─ Totto-Chan (79,000đ)
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ⚡ QUICK TEST                                                │
+└──────────────────────────────────────────────────────────────┘
+
+   # 1. Seed data
+   npm run seeder
+
+   # 2. Start server
+   npm run dev
+
+   # 3. Login admin
+   curl -X POST http://localhost:5000/api/auth/login \
+     -H "Content-Type: application/json" \
+     -d '{"email":"admin@gmail.com","password":"123456"}'
+
+   # 4. Get books
+   curl http://localhost:5000/api/books
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ ⚠️  IMPORTANT                                                │
+└──────────────────────────────────────────────────────────────┘
+
+   ⚠️  Script will DELETE ALL existing data!
+   ✅ Safe for: Development, Testing, Local DB
+   ❌ NEVER run on: Production Database
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📖 DOCUMENTATION                                             │
+└──────────────────────────────────────────────────────────────┘
+
+   Full guide: SEEDER_GUIDE.md
+   Project info: PROJECT_COMPLETE.md
+
+
+╔══════════════════════════════════════════════════════════════╗
+║  Chỉ cần chạy: npm run seeder và bạn có data ngay! 🚀       ║
+╚══════════════════════════════════════════════════════════════╝
